@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>3D Showroom — PROJECT IGNITION</title>
+    <meta
+      name="description"
+      content="PROJECT IGNITION — YOUR CAR. YOUR KEY. YOUR CONTROL. An interactive 3D automotive showroom featuring five multi-part GLB vehicles, live 360-degree camera inspection, a beside-car digital smart key, and real vehicle engine audio."
+    />
+    <meta property="og:title" content="PROJECT IGNITION — The Interactive 3D Automotive Showroom" />
+    <meta
+      property="og:description"
+      content="YOUR CAR. YOUR KEY. YOUR CONTROL. Browse five multi-part 3D GLB vehicles directly on the interactive showroom stage and operate the digital smart key beside each car."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#090a0c" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+
+  <body id="top">
+    <a class="skip-link" href="#showroom-experience">Skip to interactive 3D showroom</a>
+
+    <header class="brand-header" id="site-header">
+      <div class="brand-header-inner">
+        <a class="brand-mark" href="./index.html" aria-label="PROJECT IGNITION home">
+          <span>PROJECT</span>
+          <strong>IGNITION</strong>
+        </a>
+        <nav class="brand-nav" aria-label="Primary navigation">
+          <a href="./index.html">Home</a>
+          <a class="is-active" href="./showroom.html">Showroom</a>
+          <a href="./performance.html">Performance</a>
+          <a href="./about.html">About</a>
+          <a href="./contact.html">Contact</a>
+        </nav>
+        <button type="button" class="brand-nav-cta showroom-key-toggle" id="header-key-btn" aria-expanded="true">
+          Hide Car Key
+        </button>
+        <button class="brand-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-navigation" aria-label="Open navigation">
+          <span></span><span></span>
+        </button>
+      </div>
+      <nav class="brand-mobile-nav" id="mobile-navigation" aria-label="Mobile navigation">
+        <a href="./index.html">Home</a>
+        <a href="./showroom.html">Showroom</a>
+        <a href="./performance.html">Performance</a>
+        <a href="./about.html">About</a>
+        <a href="./contact.html">Contact</a>
+      </nav>
+    </header>
+
+    <main id="main-content">
+      <!-- UNIFIED SINGLE-STAGE 3D CAROUSEL + BESIDE-CAR DIGITAL SMART KEY -->
+      <section class="showroom-experience" id="showroom-experience" aria-label="Interactive 3D Automotive Showroom">
+        <div class="showroom-ceiling-glow" aria-hidden="true"></div>
+        <div class="showroom-floor-plane" aria-hidden="true"></div>
+
+        <div class="showroom-shell container">
+          <!-- Showroom Topbar (supports horizontal touch-swipe on mobile) -->
+          <div class="showroom-topbar swipe-carousel-surface" data-swipe-zone="topbar">
+            <div class="showroom-identity">
+              <p class="hero-tagline">YOUR CAR. YOUR KEY. YOUR CONTROL.</p>
+              <div class="showroom-title-row">
+                <h1 class="vehicle-name" id="hero-vehicle-name">Ferrari 488 GT3</h1>
+                <span class="vehicle-code" id="hero-vehicle-code">F154CB · 3.9L TWIN-TURBO V8</span>
+              </div>
+            </div>
+
+            <div class="showroom-toolbar">
+              <div class="hero-counter" aria-live="polite">
+                <span class="counter-current" id="carousel-index">01</span>
+                <span class="counter-sep" aria-hidden="true">/</span>
+                <span class="counter-total">05</span>
+              </div>
+
+              <label class="btn-upload-inline" for="glb-file-input" title="Inspect a custom .GLB or .GLTF file on the showroom stage">
+                Load .GLB
+                <input type="file" id="glb-file-input" accept=".glb,.gltf" hidden />
+              </label>
+
+              <div class="audio-bar" aria-label="Showroom audio controls">
+                <button type="button" class="audio-mute-btn" id="audio-mute-btn" aria-pressed="false">
+                  <span id="audio-mute-label">Audio On</span>
+                </button>
+                <label class="audio-vol-label" for="audio-volume-slider">
+                  <span class="sr-only">Volume</span>
+                  <input
+                    type="range"
+                    id="audio-volume-slider"
+                    min="0"
+                    max="100"
+                    value="78"
+                    aria-label="Engine and vehicle sound volume"
+                  />
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- MAIN SPLIT: UNIFIED 3D SHOWROOM CAROUSEL STAGE + BESIDE-CAR DIGITAL SMART KEY -->
+          <div class="showroom-main-grid has-key" id="showroom-main-grid">
+            <div class="showroom-center-stage" id="showroom-center-stage">
+              <!-- CONTINUOUS 3D WEBGL SHOWROOM CAROUSEL STAGE -->
+              <div
+                class="viewport-frame"
+                id="viewport-frame"
+                role="region"
+                aria-roledescription="carousel"
+                aria-label="Interactive 3D vehicle showroom carousel"
+              >
+                <div class="three-canvas-container" id="three-canvas-container"></div>
+
+                <div class="viewport-hud-top">
+                  <div class="hud-line">
+                    <span id="hud-vehicle-index">01 / 05</span>
+                    <span aria-hidden="true">·</span>
+                    <span id="hud-lock-status">LOCKED</span>
+                    <span aria-hidden="true">·</span>
+                    <span id="hud-engine-status">IGNITION OFF</span>
+                    <span aria-hidden="true">·</span>
+                    <span class="hud-cache-badge" id="hud-cache-status">CHECKING CACHE</span>
+                  </div>
+                  <p class="hud-instruction-line">
+                    Drag 360° to orbit · Scroll or pinch to zoom · Arrows switch 3D vehicles · Drop .GLB to inspect
+                  </p>
+                </div>
+
+                <!-- 3D Carousel Previous / Next Vehicle Arrows -->
+                <button
+                  type="button"
+                  class="carousel-arrow carousel-arrow--prev"
+                  id="carousel-prev"
+                  aria-label="Previous 3D vehicle"
+                >
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" aria-hidden="true">
+                    <path d="m15 18-6-6 6-6"></path>
+                  </svg>
+                </button>
+
+                <button
+                  type="button"
+                  class="carousel-arrow carousel-arrow--next"
+                  id="carousel-next"
+                  aria-label="Next 3D vehicle"
+                >
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" aria-hidden="true">
+                    <path d="m9 18 6-6-6-6"></path>
+                  </svg>
+                </button>
+
+                <div class="model-loading-overlay" id="model-loading-overlay" hidden>
+                  <div class="loading-box">
+                    <p class="loading-title" id="loading-title">Checking Local Cache</p>
+                    <p class="loading-sub" id="loading-progress-text">Checking IndexedDB model cache...</p>
+                    <div class="loading-progress-track" id="loading-progress-track" hidden>
+                      <div class="loading-progress-fill" id="loading-progress-fill"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="webgl-fallback" id="webgl-fallback" hidden>
+                  <div class="fallback-card">
+                    <p class="section-kicker" id="fallback-kicker">WebGL Unavailable</p>
+                    <h3 id="fallback-title">3D Hardware Context Unavailable</h3>
+                    <p id="fallback-desc">
+                      Real-time WebGL rendering is unavailable or failed to initialize. Vehicle audio synthesis, digital key controls, and specifications remain active.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="camera-dock" aria-label="3D inspection camera controls">
+                  <div class="camera-presets" role="group" aria-label="Camera angles">
+                    <button type="button" class="cam-btn is-active" data-cam-preset="hero">3/4 Hero</button>
+                    <button type="button" class="cam-btn" data-cam-preset="front">Front</button>
+                    <button type="button" class="cam-btn" data-cam-preset="side">Side</button>
+                    <button type="button" class="cam-btn" data-cam-preset="rear">Rear</button>
+                    <button type="button" class="cam-btn" data-cam-preset="interior">Interior</button>
+                    <button type="button" class="cam-btn" data-cam-preset="engine">Engine</button>
+                  </div>
+                  <div class="camera-zoom-group">
+                    <button type="button" class="cam-btn" id="zoom-out-btn" aria-label="Zoom out">Zoom −</button>
+                    <button type="button" class="cam-btn" id="zoom-in-btn" aria-label="Zoom in">Zoom +</button>
+                    <button type="button" class="cam-btn" id="reset-camera-btn">Reset</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Selected Vehicle Summary & Touch-Swipe Carousel Bar -->
+              <div class="carousel-footer-strip swipe-carousel-surface" id="carousel-swipe-zone" data-swipe-zone="footer">
+                <div class="carousel-summary-head">
+                  <p class="vehicle-description" id="hero-vehicle-desc"></p>
+                  <span class="swipe-hint" aria-hidden="true">Swipe or use ← → to switch 3D vehicle</span>
+                </div>
+
+                <div class="carousel-meta-row">
+                  <dl class="hero-quick-specs">
+                    <div class="quick-spec-item">
+                      <dt>Power</dt>
+                      <dd id="hero-spec-power">600 PS</dd>
+                    </div>
+                    <div class="quick-spec-item">
+                      <dt>0–100 km/h</dt>
+                      <dd id="hero-spec-accel">2.9 s</dd>
+                    </div>
+                    <div class="quick-spec-item">
+                      <dt>Top Speed</dt>
+                      <dd id="hero-spec-speed">305 km/h</dd>
+                    </div>
+                  </dl>
+
+                  <div class="carousel-dots-row">
+                    <div class="carousel-indicators" id="carousel-dots" role="tablist" aria-label="Select 3D vehicle"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- RIGHT SIDE PANEL: SCULPTED PHYSICAL AUTOMOTIVE SMART KEY FOB -->
+            <aside
+              class="digital-key-drawer"
+              id="digital-key-drawer"
+              aria-label="Digital Smart Car Key"
+            >
+              <div class="smart-key-fob">
+                <div class="key-fob-bail" aria-hidden="true">
+                  <span class="key-fob-bail-ring"></span>
+                </div>
+
+                <span class="key-fob-rail key-fob-rail--left" aria-hidden="true"></span>
+                <span class="key-fob-rail key-fob-rail--right" aria-hidden="true"></span>
+
+                <div class="key-oled-screen">
+                  <div class="key-fob-top">
+                    <div class="key-identity-col">
+                      <span class="key-brand-tag" id="key-brand-tag">FERRARI</span>
+                      <h2 class="key-model-name" id="key-model-name">Ferrari 488 GT3</h2>
+                    </div>
+                    <div class="key-top-lamps">
+                      <span class="key-indicator-lamp" id="key-lamp-left" aria-hidden="true" title="Left indicator"></span>
+                      <span class="key-indicator-lamp" id="key-lamp-right" aria-hidden="true" title="Right indicator"></span>
+                      <button
+                        type="button"
+                        class="key-close-btn"
+                        id="close-key-btn"
+                        aria-label="Hide digital key"
+                        title="Hide digital key"
+                      >
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                          <path d="M6 6l12 12M18 6L6 18"></path>
+                        </svg>
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="key-status-bar">
+                    <div class="key-status-cell">
+                      <span class="key-status-label">Security</span>
+                      <span class="key-status-value" id="key-lock-badge">LOCKED</span>
+                    </div>
+                    <div class="key-status-cell">
+                      <span class="key-status-label">Telemetry</span>
+                      <span class="key-status-value tabular-nums" id="key-rpm-readout">0 RPM</span>
+                    </div>
+                  </div>
+
+                  <div class="key-rpm-meter" aria-hidden="true">
+                    <div class="key-rpm-fill" id="key-rpm-fill"></div>
+                  </div>
+                </div>
+
+                <div class="key-ignition-zone">
+                  <button type="button" class="key-start-btn" id="key-engine-btn" aria-label="Start or stop engine" title="Start or stop engine" data-tooltip="Engine start / stop">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                      <circle cx="12" cy="12" r="7"></circle>
+                      <path d="M12 3v9"></path>
+                    </svg>
+                    <span class="key-start-label" id="key-engine-label" aria-hidden="true">ENGINE START</span>
+                  </button>
+                  <button
+                    type="button"
+                    class="key-rev-trigger"
+                    id="key-rev-btn"
+                    disabled
+                    aria-label="Hold to rev engine"
+                    title="Hold to rev engine"
+                    data-tooltip="Hold to rev"
+                  >
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                      <path d="M4 10v4M7 7v10M17 7v10M20 10v4M10 9v6M14 9v6"></path>
+                    </svg>
+                    <span id="key-rev-label" aria-hidden="true">HOLD TO REV</span>
+                  </button>
+                </div>
+
+                <div class="key-control-grid">
+                  <button type="button" class="key-fob-pad" id="key-unlock-btn" aria-label="Unlock vehicle" title="Unlock" data-tooltip="Unlock">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+                      <rect x="3" y="11" width="18" height="11" rx="2"></rect>
+                      <path d="M7 11V7a5 5 0 0 1 9.9-1"></path>
+                    </svg>
+                    <span aria-hidden="true">Unlock</span>
+                  </button>
+                  <button type="button" class="key-fob-pad is-engaged" id="key-lock-btn" aria-label="Lock vehicle" title="Lock" data-tooltip="Lock">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+                      <rect x="3" y="11" width="18" height="11" rx="2"></rect>
+                      <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                    </svg>
+                    <span aria-hidden="true">Lock</span>
+                  </button>
+                  <button type="button" class="key-fob-pad" id="key-headlights-btn" aria-pressed="false" aria-label="Toggle headlights" title="Headlights" data-tooltip="Headlights">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+                      <path d="M12 6c-4 0-7 2.7-7 6s3 6 7 6V6z"></path>
+                      <path d="M15 8h5M15 12h7M15 16h5"></path>
+                    </svg>
+                    <span aria-hidden="true">Lights</span>
+                  </button>
+                  <button type="button" class="key-fob-pad" id="key-hazards-btn" aria-pressed="false" aria-label="Toggle hazard lights" title="Hazards" data-tooltip="Hazards">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+                      <path d="m12 3-9 16h18L12 3z"></path>
+                      <path d="M12 9v4"></path>
+                      <path d="M12 17h.01"></path>
+                    </svg>
+                    <span aria-hidden="true">Hazards</span>
+                  </button>
+                </div>
+
+                <div class="key-panel-controls">
+                  <button type="button" class="key-fob-pad key-fob-pad--access" id="key-doors-btn" aria-pressed="false" aria-label="Open or close doors" title="Doors" data-tooltip="Doors">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                      <path d="M4 21V5l8-3 8 3v16M12 2v19M7 13h2M15 13h2"></path>
+                    </svg>
+                    <span aria-hidden="true">Open Doors</span>
+                    <span class="key-btn-sub" id="key-doors-sub" aria-hidden="true">Locked</span>
+                  </button>
+                  <button type="button" class="key-fob-pad key-fob-pad--access" id="key-bonnet-btn" aria-pressed="false" aria-label="Open or close bonnet" title="Bonnet" data-tooltip="Bonnet">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                      <path d="M3 17h18l-3-7H6l-3 7zM7 10l2-3h6l2 3M9 13h6"></path>
+                    </svg>
+                    <span aria-hidden="true">Open Bonnet</span>
+                    <span class="key-btn-sub" id="key-bonnet-sub" aria-hidden="true">Closed</span>
+                  </button>
+                  <button type="button" class="key-fob-pad key-fob-pad--access" id="key-boot-btn" aria-pressed="false" aria-label="Open or close boot" title="Boot" data-tooltip="Boot">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                      <path d="M3 15h18M5 15l2-6h10l2 6M8 18h8"></path>
+                    </svg>
+                    <span aria-hidden="true">Open Boot</span>
+                    <span class="key-btn-sub" id="key-boot-sub" aria-hidden="true">Closed</span>
+                  </button>
+                </div>
+
+                <div class="key-footer-meta">
+                  <p class="key-feedback" id="key-feedback" role="status" aria-live="polite">
+                    Smart key ready. Press Unlock or Engine Start to engage audio &amp; telemetry.
+                  </p>
+                  <p class="key-synth-note" id="key-audio-source-note">
+                    Audio: CC-BY-3.0 vehicle recordings + per-car Web Audio harmonics.
+                  </p>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: VEHICLE SPECIFICATIONS -->
+      <section class="specs-section" id="specifications" aria-labelledby="specs-heading">
+        <div class="container">
+          <div class="section-header-grid">
+            <div>
+              <p class="section-kicker">Vehicle Telemetry</p>
+              <h2 class="section-title" id="specs-heading">Ferrari 488 GT3 Specifications</h2>
+            </div>
+            <p class="section-lead" id="specs-lead">
+              Verified factory powertrain, chassis, and performance specifications.
+            </p>
+          </div>
+
+          <dl class="specs-table-grid" id="specs-table-grid"></dl>
+        </div>
+      </section>
+
+      <!-- SECTION 3: CENTRAL VEHICLE ASSET MANIFEST & COMPONENT INSPECTOR -->
+      <section class="manifest-section" id="asset-manifest" aria-labelledby="manifest-heading">
+        <div class="container">
+          <div class="section-header-grid">
+            <div>
+              <p class="section-kicker">3D Asset Architecture</p>
+              <h2 class="section-title" id="manifest-heading">Central Vehicle Asset Manifest</h2>
+            </div>
+            <p class="section-lead">
+              Live GLB hierarchy audit mapping every door hinge, bonnet, rear deck/wing, lighting channel, interior cockpit node, and mechanical assembly directly from the active 3D scene graph.
+            </p>
+          </div>
+
+          <div class="manifest-summary-bar" id="manifest-summary-bar"></div>
+          <div class="manifest-groups-grid" id="manifest-groups-grid"></div>
+
+          <div class="manifest-fleet-table-wrap">
+            <h3 class="manifest-subhead">Fleet Asset Readiness (5 Bundled GLB Vehicles)</h3>
+            <div class="manifest-fleet-grid" id="manifest-fleet-grid"></div>
+          </div>
+
+          <div class="manifest-cache-panel" id="cache-management-panel" aria-labelledby="cache-panel-heading">
+            <div class="cache-panel-head">
+              <div>
+                <p class="section-kicker">Device Persistence</p>
+                <h3 class="manifest-subhead" id="cache-panel-heading">Local Model Cache &amp; Storage</h3>
+              </div>
+              <button type="button" class="cache-clear-btn" id="clear-model-cache-btn">
+                Clear Model Cache
+              </button>
+            </div>
+
+            <p class="cache-storage-banner" id="cache-storage-banner" role="status">
+              IndexedDB persistent cache active. Downloaded GLB vehicles remain stored on this device across reloads and browser restarts.
+            </p>
+
+            <div class="cache-stats-row">
+              <div class="manifest-meta-card">
+                <span class="manifest-meta-label">Cached Vehicles</span>
+                <span class="manifest-meta-value tabular-nums" id="cache-stat-count">0 / 5</span>
+              </div>
+              <div class="manifest-meta-card">
+                <span class="manifest-meta-label">Model Cache Size</span>
+                <span class="manifest-meta-value tabular-nums" id="cache-stat-bytes">0.0 MB</span>
+              </div>
+              <div class="manifest-meta-card">
+                <span class="manifest-meta-label">Active Stage Source</span>
+                <span class="manifest-meta-value" id="cache-stat-active-source">Checking...</span>
+              </div>
+              <div class="manifest-meta-card">
+                <span class="manifest-meta-label">IndexedDB Status</span>
+                <span class="manifest-meta-value" id="cache-stat-idb-status">Available</span>
+              </div>
+            </div>
+
+            <div class="cache-vehicle-list" id="cache-vehicle-list"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="brand-footer">
+      <div class="container brand-footer-grid">
+        <div>
+          <a class="brand-mark brand-mark-footer" href="./index.html"><span>PROJECT</span><strong>IGNITION</strong></a>
+          <p>ENGINEERED TO EXCITE.</p>
+        </div>
+        <nav aria-label="Footer navigation">
+          <a href="./showroom.html">Showroom</a>
+          <a href="./performance.html">Performance</a>
+          <a href="./about.html">About</a>
+          <a href="./contact.html">Contact</a>
+        </nav>
+        <div class="brand-socials">
+          <span>Follow</span>
+          <a href="#">Instagram</a>
+          <a href="#">LinkedIn</a>
+          <a href="#">YouTube</a>
+        </div>
+        <p class="brand-copyright">© 2026 PROJECT IGNITION</p>
+      </div>
+    </footer>
+
+    <script type="module" src="./brand.js"></script>
+    <script type="module" src="./script.js"></script>
+  </body>
+</html>

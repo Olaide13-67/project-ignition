@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact — PROJECT IGNITION</title>
+    <meta name="theme-color" content="#090a0c" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body id="top">
+    <header class="brand-header brand-header-solid" id="site-header">
+      <div class="brand-header-inner">
+        <a class="brand-mark" href="./index.html"><span>PROJECT</span><strong>IGNITION</strong></a>
+        <nav class="brand-nav" aria-label="Primary navigation">
+          <a href="./index.html">Home</a><a href="./showroom.html">Showroom</a><a href="./performance.html">Performance</a><a href="./about.html">About</a><a class="is-active" href="./contact.html">Contact</a>
+        </nav>
+        <a class="brand-nav-cta" href="./showroom.html">Enter Showroom</a>
+        <button class="brand-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-navigation" aria-label="Open navigation"><span></span><span></span></button>
+      </div>
+      <nav class="brand-mobile-nav" id="mobile-navigation" aria-label="Mobile navigation">
+        <a href="./index.html">Home</a><a href="./showroom.html">Showroom</a><a href="./performance.html">Performance</a><a href="./about.html">About</a><a href="./contact.html">Contact</a>
+      </nav>
+    </header>
+    <main>
+      <section class="contact-section">
+        <div class="container contact-grid">
+          <div class="contact-copy">
+            <p class="brand-eyebrow">Enquiries</p>
+            <h1>Begin a conversation.</h1>
+            <p>For brand, press, partnership, or showroom enquiries, share a brief message below.</p>
+            <dl>
+              <div><dt>Email</dt><dd><a href="mailto:contact@example.com">contact@example.com</a></dd></div>
+              <div><dt>Social</dt><dd><a href="#">Instagram</a> / <a href="#">LinkedIn</a> / <a href="#">YouTube</a></dd></div>
+            </dl>
+          </div>
+          <form class="contact-form" id="contact-form">
+            <label>Name<input type="text" name="name" autocomplete="name" required /></label>
+            <label>Email<input type="email" name="email" autocomplete="email" required /></label>
+            <label>Enquiry type<select name="type"><option>General enquiry</option><option>Brand enquiry</option><option>Partnership enquiry</option><option>Press enquiry</option></select></label>
+            <label>Message<textarea name="message" rows="6" required></textarea></label>
+            <button class="brand-button brand-button-primary" type="submit">Send Enquiry</button>
+            <p class="contact-form-status" role="status"></p>
+          </form>
+        </div>
+      </section>
+    </main>
+    <footer class="brand-footer">
+      <div class="container brand-footer-grid">
+        <div><a class="brand-mark brand-mark-footer" href="./index.html"><span>PROJECT</span><strong>IGNITION</strong></a><p>ENGINEERED TO EXCITE.</p></div>
+        <nav aria-label="Footer navigation"><a href="./showroom.html">Showroom</a><a href="./performance.html">Performance</a><a href="./about.html">About</a><a href="./contact.html">Contact</a></nav>
+        <div class="brand-socials"><span>Follow</span><a href="#">Instagram</a><a href="#">LinkedIn</a><a href="#">YouTube</a></div>
+        <p class="brand-copyright">© 2026 PROJECT IGNITION</p>
+      </div>
+    </footer>
+    <script type="module" src="./brand.js"></script>
+  </body>
+</html>
