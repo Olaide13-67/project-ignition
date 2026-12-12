@@ -10,6 +10,7 @@ export default defineConfig(() => {
       rolldownOptions: {
         input: {
           main: path.resolve(__dirname, 'index.html'),
+            vehicles: path.resolve(__dirname, 'vehicles.html'),
           showroom: path.resolve(__dirname, 'showroom.html'),
           performance: path.resolve(__dirname, 'performance.html'),
           about: path.resolve(__dirname, 'about.html'),

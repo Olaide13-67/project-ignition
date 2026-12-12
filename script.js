@@ -912,5 +912,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Initial load for Vehicle 01 directly on the 3D Showroom Stage
   refreshCacheManagementUI(null);
-  selectAndLoadVehicle(0, { transitionDirection: 1 });
+  const applyHashVehicleSelection = () => {
+    const hashVehicleId = window.location.hash.replace(/^#/, '');
+    const initialVehicleIndex = VEHICLES.findIndex((vehicle) => vehicle.id === hashVehicleId);
+    selectAndLoadVehicle(initialVehicleIndex >= 0 ? initialVehicleIndex : 0, {
+      transitionDirection: initialVehicleIndex > selectedIndex ? 1 : -1,
+    });
+  };
+
+  applyHashVehicleSelection();
+  window.addEventListener('hashchange', applyHashVehicleSelection);
 });
